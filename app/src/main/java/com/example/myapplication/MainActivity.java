@@ -1,6 +1,8 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +22,21 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        AutoCompleteTextView searchBar = findViewById(R.id.searchBar);
+
+        String[] words = {
+                "endeavor",
+                "energy",
+                "enthusiasm",
+                "environment",
+                "apple",
+                "application",
+                "banana"
+        };
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, words);
+
+        searchBar.setAdapter(adapter);
+        searchBar.setThreshold(1);
     }
 }
