@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EBF7F4">
+
+    <!-- Thanh trên cùng: Nút X, Tiêu đề Ôn tập, Bộ đếm 1/8 -->
+    <LinearLayout
+        android:id="@+id/topReviewBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#BDE3DA"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btnCloseReview"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="#1A3A34" />
+
+        <TextView
+            android:id="@+id/tvReviewHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Ôn tập: Giao tiếp"
+            android:textColor="#1A3A34"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvProgressCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 / 8"
+            android:textColor="#1A3A34"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressReview"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:progressTint="#2B675B"
+        app:layout_constraintTop_toBottomOf="@id/topReviewBar" />
+
+    <!-- Thẻ Flashcard chính giữa -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardFlashcard"
+        android:layout_width="match_parent"
+        android:layout_height="340dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="28dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+        app:layout_constraintTop_toBottomOf="@id/progressReview"
+        app:strokeColor="#A3D9CE"
+        app:strokeWidth="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvFlashWord"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Conversation"
+                android:textColor="#102A25"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFlashPhonetic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="/ˌkɑːnvərˈseɪʃn/"
+                android:textColor="#4A6B64"
+                android:textSize="18sp" />
+
+            <ImageView
+                android:id="@+id/btnFlashSpeak"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="12dp"
+                android:src="@android:drawable/ic_lock_silent_mode_off"
+                app:tint="#4A9B8E" />
+
+            <ImageView
+                android:id="@+id/imgFlashIcon"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginTop="14dp"
+                android:src="@drawable/icogniaotiep" />
+
+            <TextView
+                android:id="@+id/tvFlipHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="👆 Chạm vào thẻ để lật xem nghĩa"
+                android:textColor="#7A948E"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Hai nút đánh giá: Chưa thuộc / Đã thuộc -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="28dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/cardFlashcard">
+
+        <Button
+            android:id="@+id/btnNotLearned"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:backgroundTint="#F28B82"
+            android:text="😟 Chưa thuộc"
+            android:textAllCaps="false"
+            android:textColor="#1A3A34"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnMastered"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:backgroundTint="#B9DFD5"
+            android:text="😊 Đã thuộc"
+            android:textAllCaps="false"
+            android:textColor="#1A3A34"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

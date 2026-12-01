@@ -47,9 +47,11 @@ public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.TopicViewHol
         holder.cardTopic.setCardBackgroundColor(Color.parseColor(topic.getBgColorHex()));
         holder.cardTopic.setStrokeColor(Color.parseColor(topic.getBorderColorHex()));
 
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(context, "Mở chủ đề: " + topic.getName(), Toast.LENGTH_SHORT).show()
-        );
+        holder.itemView.setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(context, ChiTietChuDeActivity.class);
+            intent.putExtra("TOPIC_NAME", topic.getName());
+            context.startActivity(intent);
+        });
     }
 
     @Override
