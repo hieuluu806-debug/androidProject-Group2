@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">My Application</string>
+    <string name="app_name">Ovocat English</string>
     <string name="clear_search">Xóa nội dung tìm kiếm</string>
     <string name="topic_activity_unavailable">Màn Chủ đề chưa được tích hợp.</string>
     <string name="daily_goal_title">Mục tiêu hôm nay</string>

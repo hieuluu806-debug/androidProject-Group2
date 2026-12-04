@@ -21,9 +21,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class DashboardActivity extends AppCompatActivity {
 
-    // Đổi tên lớp này nếu Activity Chủ đề của nhóm dùng tên hoặc package khác.
-    private static final String TOPIC_ACTIVITY_CLASS_NAME = "com.example.myapplication.TopicActivity";
-
     private TextView goalProgress;
 
     @Override
@@ -82,8 +79,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void openTopicActivity() {
-        Intent intent = new Intent();
-        intent.setClassName(this, TOPIC_ACTIVITY_CLASS_NAME);
+        Intent intent = new Intent(this, HeaderChuDe.class);
 
         try {
             startActivity(intent);

@@ -6,4 +6,10 @@
     <color name="daily_goal_text">#1F2A2B</color>
     <color name="daily_goal_accent">#2D4F53</color>
     <color name="daily_goal_increment">#32877D</color>
+    <color name="bg_header">#C8E6DF</color>
+    <color name="bg_main">#EDF7F4</color>
+    <color name="text_primary">#222222</color>
+    <color name="text_secondary">#757575</color>
+    <color name="green_accent">#538D7E</color>
+    <color name="nav_active_bg">#9AC7BC</color>
 </resources>
