@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="daily_goal_background">#D2ECE4</color>
+    <color name="daily_goal_text">#1F2A2B</color>
+    <color name="daily_goal_accent">#2D4F53</color>
+    <color name="daily_goal_increment">#32877D</color>
 </resources>

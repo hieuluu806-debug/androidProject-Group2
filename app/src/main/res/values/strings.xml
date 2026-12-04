@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">My Application</string>
+    <string name="clear_search">Xóa nội dung tìm kiếm</string>
+    <string name="topic_activity_unavailable">Màn Chủ đề chưa được tích hợp.</string>
+    <string name="daily_goal_title">Mục tiêu hôm nay</string>
+    <string name="daily_goal_question">Bạn muốn học bao nhiêu từ mỗi ngày?</string>
+    <string name="daily_goal_hint">⏰ Gợi ý: 10–30 từ mỗi ngày để đạt hiệu quả tốt nhất!</string>
+    <string name="daily_goal_decrement">−</string>
+    <string name="daily_goal_increment">+</string>
+    <string name="daily_goal_decrease">Giảm số từ</string>
+    <string name="daily_goal_increase">Tăng số từ</string>
+    <string name="daily_goal_save">Lưu lại</string>
+    <string name="daily_goal_back">Quay lại</string>
+    <string name="daily_goal_count">%1$d</string>
+    <string name="daily_goal_progress">%1$d / %2$d từ</string>
 </resources>

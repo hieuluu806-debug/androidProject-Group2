@@ -12,8 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <activity
+            android:name=".DashboardDailyGoalActivity"
+            android:exported="false" />
+        <activity
 
-            android:name=".MainActivity"
+            android:name=".DashboardActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustNothing">
             <intent-filter>

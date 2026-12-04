@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dailyGoalScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/daily_goal_background"
+    android:orientation="vertical"
+    tools:context=".DashboardDailyGoalActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/dailyGoalToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        app:navigationContentDescription="@string/daily_goal_back"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:navigationIconTint="@color/daily_goal_text"
+        app:title="@string/daily_goal_title"
+        app:titleCentered="true"
+        app:titleTextColor="@color/daily_goal_text" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="24dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="420dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="24dp"
+                    android:paddingTop="30dp"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:breakStrategy="balanced"
+                        android:gravity="center"
+                        android:text="@string/daily_goal_question"
+                        android:textColor="@color/daily_goal_text"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="24dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/decreaseGoalButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:contentDescription="@string/daily_goal_decrease"
+                            android:insetLeft="0dp"
+                            android:insetTop="0dp"
+                            android:insetRight="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="@string/daily_goal_decrement"
+                            android:textColor="@color/daily_goal_accent"
+                            android:textSize="30sp"
+                            app:backgroundTint="@color/daily_goal_background"
+                            app:cornerRadius="28dp"
+                            app:rippleColor="#252D4F53" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/dailyGoalCount"
+                            android:layout_width="0dp"
+                            android:layout_height="72dp"
+                            android:layout_marginHorizontal="8dp"
+                            android:layout_weight="1"
+                            android:accessibilityLiveRegion="polite"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:textColor="@color/daily_goal_accent"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="52sp"
+                            app:autoSizeMinTextSize="12sp"
+                            app:autoSizeStepGranularity="1sp"
+                            app:autoSizeTextType="uniform"
+                            tools:text="0" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/increaseGoalButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:contentDescription="@string/daily_goal_increase"
+                            android:insetLeft="0dp"
+                            android:insetTop="0dp"
+                            android:insetRight="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="@string/daily_goal_increment"
+                            android:textColor="@color/white"
+                            android:textSize="30sp"
+                            app:backgroundTint="@color/daily_goal_increment"
+                            app:cornerRadius="28dp"
+                            app:rippleColor="#33FFFFFF" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/saveGoalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minHeight="52dp"
+                        android:text="@string/daily_goal_save"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="17sp"
+                        app:backgroundTint="@color/daily_goal_accent"
+                        app:cornerRadius="26dp"
+                        app:rippleColor="#33FFFFFF" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>
