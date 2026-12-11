@@ -12,4 +12,10 @@
     <color name="text_secondary">#757575</color>
     <color name="green_accent">#538D7E</color>
     <color name="nav_active_bg">#9AC7BC</color>
+    <color name="vocat_bg">#EDF7F4</color>
+    <color name="vocat_dark">#1F2A2B</color>
+    <color name="vocat_green">#278B80</color>
+    <color name="vocat_mint">#D2ECE4</color>
+    <color name="vocat_muted">#757575</color>
+    <color name="vocat_text">#222222</color>
 </resources>

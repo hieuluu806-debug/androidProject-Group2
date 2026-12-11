@@ -18,4 +18,9 @@
 
         android:title="Tiến độ" />
 
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/user"
+        android:title="Cá nhân" />
+
 </menu>

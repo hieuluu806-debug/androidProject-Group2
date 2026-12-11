@@ -26,10 +26,8 @@ public class HeaderChuDe extends AppCompatActivity {
         BottomNavigationView bottomNavigation = findViewById(R.id.bottomNavigation);
         bottomNavigation.setSelectedItemId(R.id.nav_topic);
         bottomNavigation.setOnItemSelectedListener(item -> {
-            if (item.getItemId() == R.id.nav_homeq) {
-                finish();
-                return false;
-            }
+            if (item.getItemId() == R.id.nav_topic) return true;
+            TabNavigation.openDashboardTab(this, item.getItemId());
             return true;
         });
     }

@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.Group;
@@ -42,6 +43,8 @@ public class DashboardActivity extends AppCompatActivity {
     private BottomNavigationView bottomNavigation;
     private Group homeContent;
     private View topicsPanel;
+    private View progressPanel;
+    private View profilePanel;
     private OnBackPressedCallback backToHome;
     private RecyclerView featuredTopics;
     private TextView quickReviewCount;
@@ -60,6 +63,8 @@ public class DashboardActivity extends AppCompatActivity {
         ConstraintLayout dashboard = findViewById(R.id.main);
         homeContent = findViewById(R.id.homeContent);
         topicsPanel = findViewById(R.id.topicsPanel);
+        progressPanel = findViewById(R.id.progressPanel);
+        profilePanel = findViewById(R.id.profilePanel);
         ViewCompat.setOnApplyWindowInsetsListener(dashboard, (view, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -68,6 +73,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         setupSearch(dashboard);
         setupBottomNavigation();
+        showTab(R.id.nav_homeq);
 
         featuredTopics = findViewById(R.id.featuredTopics);
         featuredTopics.setLayoutManager(new GridLayoutManager(this, FEATURED_TOPIC_NAMES.length));
@@ -95,7 +101,14 @@ public class DashboardActivity extends AppCompatActivity {
             loadReviewAndRecentWords(vocabulary);
         }
         int savedGoal = DashboardDailyGoalActivity.getSavedGoal(this);
-        goalProgress.setText(getString(R.string.daily_goal_progress, 0, savedGoal));
+        int learnedCount = 0;
+        for (Vocabulary word : allVocabulary) {
+            if (word.isLearned()) learnedCount++;
+        }
+        int goalProgressCount = Math.min(learnedCount, savedGoal);
+        goalProgress.setText(getString(R.string.daily_goal_progress, goalProgressCount, savedGoal));
+        TextView goalPercent = findViewById(R.id.txtPercent);
+        goalPercent.setText(savedGoal == 0 ? "0%" : (goalProgressCount * 100 / savedGoal) + "%");
     }
 
     private void setupReviewAndRecentWords() {
@@ -144,9 +157,6 @@ public class DashboardActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, backToHome);
 
         bottomNavigation.setOnItemSelectedListener(item -> {
-            if (item.getItemId() == R.id.nav_progress) {
-                return false;
-            }
             View focus = getCurrentFocus();
             if (focus instanceof EditText) {
                 WindowCompat.getInsetsController(getWindow(), focus).hide(WindowInsetsCompat.Type.ime());
@@ -158,6 +168,25 @@ public class DashboardActivity extends AppCompatActivity {
 
         View viewAllTopics = findViewById(R.id.viewAllTopics);
         viewAllTopics.setOnClickListener(view -> bottomNavigation.setSelectedItemId(R.id.nav_topic));
+        findViewById(R.id.imageButton2).setOnClickListener(view -> showReminderNotice());
+    }
+
+    private void showReminderNotice() {
+        android.content.SharedPreferences preferences = getSharedPreferences("personal_settings", MODE_PRIVATE);
+        boolean enabled = preferences.getBoolean("reminder_enabled", false);
+        int hour = preferences.getInt("reminder_hour", 20);
+        int minute = preferences.getInt("reminder_minute", 0);
+        String message = enabled
+                ? String.format(java.util.Locale.getDefault(), "Nhắc học từ vựng đang bật lúc %02d:%02d.", hour, minute)
+                : "Bạn chưa bật nhắc học từ vựng.";
+
+        new AlertDialog.Builder(this)
+                .setTitle("Thông báo nhắc học")
+                .setMessage(message)
+                .setNegativeButton("Đóng", null)
+                .setPositiveButton("Cài đặt", (dialog, which) ->
+                        bottomNavigation.setSelectedItemId(R.id.nav_profile))
+                .show();
     }
 
     @Override
@@ -166,11 +195,24 @@ public class DashboardActivity extends AppCompatActivity {
         showTab(bottomNavigation.getSelectedItemId());
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        bottomNavigation.setSelectedItemId(
+                intent.getIntExtra(TabNavigation.EXTRA_TAB_ID, R.id.nav_homeq));
+    }
+
     private void showTab(int tabId) {
+        boolean showHome = tabId == R.id.nav_homeq;
         boolean showTopics = tabId == R.id.nav_topic;
-        homeContent.setVisibility(showTopics ? View.GONE : View.VISIBLE);
+        boolean showProgress = tabId == R.id.nav_progress;
+        boolean showProfile = tabId == R.id.nav_profile;
+        homeContent.setVisibility(showHome ? View.VISIBLE : View.GONE);
         topicsPanel.setVisibility(showTopics ? View.VISIBLE : View.GONE);
-        backToHome.setEnabled(showTopics);
+        progressPanel.setVisibility(showProgress ? View.VISIBLE : View.GONE);
+        profilePanel.setVisibility(showProfile ? View.VISIBLE : View.GONE);
+        backToHome.setEnabled(!showHome);
     }
 
     private void setupSearch(ConstraintLayout dashboard) {

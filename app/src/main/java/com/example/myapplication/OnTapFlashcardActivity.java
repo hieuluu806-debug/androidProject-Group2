@@ -25,6 +25,7 @@ public class OnTapFlashcardActivity extends AppCompatActivity {
     private boolean isShowingBack = false;
     private boolean quickReview;
     private TextToSpeech tts;
+    private boolean ttsReady;
 
     private TextView tvReviewHeader, tvProgressCount, tvFlashWord, tvFlashPhonetic, tvFlipHint;
     private ProgressBar progressReview;
@@ -70,7 +71,11 @@ public class OnTapFlashcardActivity extends AppCompatActivity {
         progressReview.setMax(vocabList.size());
 
         tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS && tts != null) tts.setLanguage(Locale.US);
+            if (status == TextToSpeech.SUCCESS && tts != null) {
+                ttsReady = true;
+                tts.setLanguage(PersonalSettings.getSpeechLocale(this));
+                if (PersonalSettings.isAutoSoundEnabled(this)) speakCurrentWord();
+            }
         });
 
         showCurrentCard();
@@ -83,9 +88,7 @@ public class OnTapFlashcardActivity extends AppCompatActivity {
 
         // Nghe phát âm
         btnFlashSpeak.setOnClickListener(v -> {
-            if (tts != null && !vocabList.isEmpty()) {
-                tts.speak(vocabList.get(currentIndex).getWord(), TextToSpeech.QUEUE_FLUSH, null, null);
-            }
+            speakCurrentWord();
         });
 
         // Bấm "Chưa thuộc" -> Lưu SQLite = 0 và chuyển từ tiếp theo
@@ -122,6 +125,13 @@ public class OnTapFlashcardActivity extends AppCompatActivity {
         tvProgressCount.setText((currentIndex + 1) + " / " + vocabList.size());
         progressReview.setProgress(currentIndex + 1);
         updateCardFace();
+        if (ttsReady && PersonalSettings.isAutoSoundEnabled(this)) speakCurrentWord();
+    }
+
+    private void speakCurrentWord() {
+        if (ttsReady && tts != null && !vocabList.isEmpty()) {
+            tts.speak(vocabList.get(currentIndex).getWord(), TextToSpeech.QUEUE_FLUSH, null, null);
+        }
     }
 
     private void updateCardFace() {
