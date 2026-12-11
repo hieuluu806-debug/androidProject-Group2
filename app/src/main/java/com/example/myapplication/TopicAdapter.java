@@ -22,17 +22,23 @@ public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.TopicViewHol
     private Context context;
     private List<Topic> topicList;
     private List<Topic> topicListFull;
+    private final int itemLayout;
 
     public TopicAdapter(Context context, List<Topic> topicList) {
+        this(context, topicList, R.layout.item_topic);
+    }
+
+    public TopicAdapter(Context context, List<Topic> topicList, int itemLayout) {
         this.context = context;
         this.topicList = topicList;
         this.topicListFull = new ArrayList<>(topicList);
+        this.itemLayout = itemLayout;
     }
 
     @NonNull
     @Override
     public TopicViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.item_topic, parent, false);
+        View view = LayoutInflater.from(context).inflate(itemLayout, parent, false);
         return new TopicViewHolder(view);
     }
 

@@ -147,12 +147,19 @@ public class VocatDatabaseHelper extends SQLiteOpenHelper {
 
     // 1. Lấy danh sách từ vựng theo Chủ đề
     public List<Vocabulary> getVocabByTopic(String topicName) {
+        return readVocabulary(COL_TOPIC + "=?", new String[]{topicName});
+    }
+
+    public List<Vocabulary> getAllVocabulary() {
+        return readVocabulary(null, null);
+    }
+
+    private List<Vocabulary> readVocabulary(String selection, String[] selectionArgs) {
         List<Vocabulary> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.query(TABLE_VOCAB, null, COL_TOPIC + "=?", new String[]{topicName}, null, null, COL_ID + " ASC");
-
-        if (cursor.moveToFirst()) {
-            do {
+        try (Cursor cursor = db.query(TABLE_VOCAB, null, selection, selectionArgs,
+                null, null, COL_ID + " ASC")) {
+            while (cursor.moveToNext()) {
                 list.add(new Vocabulary(
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
                         cursor.getString(cursor.getColumnIndexOrThrow(COL_TOPIC)),
@@ -164,9 +171,8 @@ public class VocatDatabaseHelper extends SQLiteOpenHelper {
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_IS_LEARNED)) == 1,
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_IS_FAVORITE)) == 1
                 ));
-            } while (cursor.moveToNext());
+            }
         }
-        cursor.close();
         return list;
     }
 

@@ -5,19 +5,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
+    android:background="@color/bg_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".DashboardActivity">
-    <ImageView
-        android:id="@+id/backgroundImage"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:src="@drawable/img_wrapping_h22big"
-        android:scaleType="centerCrop"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+    <include layout="@layout/view_dashboard_background" />
 
     <ImageButton
         android:id="@+id/imageButton"
@@ -44,46 +36,34 @@
         app:layout_constraintBottom_toBottomOf="@id/imageButton"
         app:srcCompat="@drawable/notification" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
+    <include layout="@layout/view_bottom_navigation" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/topicsPanel"
+        android:name="com.example.myapplication.TopicsFragment"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
-        android:layout_marginBottom="24dp"
-        android:background="@drawable/nav_background"
-        android:backgroundTint="#FFFFFF"
-        android:elevation="6dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
-        app:itemIconSize="24dp"
-        app:itemIconTint="#278B80"
-        app:itemTextColor="#555555"
-        app:itemHorizontalTranslationEnabled="false"
-        app:menu="@menu/bottom_nav"
-        app:labelVisibilityMode="labeled"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="0dp"
+        android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation" />
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/homeContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="imageButton,imageButton2,searchBar,goalCard,featuredSection,quickReviewCard,recentWordsCard" />
 
     <AutoCompleteTextView
         android:id="@+id/searchBar"
+        style="@style/DashboardSearchField"
         android:layout_width="0dp"
         android:layout_height="44dp"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="148dp"
-        android:background="@drawable/search_background"
-        android:backgroundTint="@null"
         android:completionThreshold="1"
-        android:drawableStart="@drawable/ic_search"
-        android:drawableEnd="@drawable/ic_close"
-        android:drawablePadding="10dp"
-        android:elevation="3dp"
-        android:gravity="center_vertical"
         android:hint="Tìm từ vựng..."
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:singleLine="true"
-        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -185,13 +165,11 @@
         </LinearLayout>
 
 
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/featuredTopics"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:minHeight="96dp"
-            android:orientation="horizontal" />
+            android:layout_height="96dp"
+            android:layout_marginTop="10dp" />
 
     </LinearLayout>
     <com.google.android.material.card.MaterialCardView
@@ -217,9 +195,16 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ôn tập nhanh"
+                android:text="@string/quick_review_title"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtReviewCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                tools:text="Bạn có 5 từ cần ôn lại." />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickReview"
@@ -263,6 +248,14 @@
                 android:text="Từ vựng mới thêm"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/recentWordsEmpty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/recent_words_empty"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recentWordsRecyclerView"

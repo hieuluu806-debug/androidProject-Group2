@@ -3,7 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EBF7F4">
+    android:background="@color/bg_main">
+
+    <include layout="@layout/view_dashboard_background" />
 
     <!-- Thanh trên cùng: Nút X, Tiêu đề Ôn tập, Bộ đếm 1/8 -->
     <LinearLayout
@@ -20,8 +22,9 @@
             android:id="@+id/btnCloseReview"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="#1A3A34" />
+            android:contentDescription="@string/close_review"
+            android:padding="4dp"
+            android:src="@drawable/ic_close" />
 
         <TextView
             android:id="@+id/tvReviewHeader"

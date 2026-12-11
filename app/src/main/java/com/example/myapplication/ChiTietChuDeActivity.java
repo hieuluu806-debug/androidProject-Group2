@@ -48,6 +48,7 @@ public class ChiTietChuDeActivity extends AppCompatActivity {
         tvTotalVocab = findViewById(R.id.tvTotalVocab);
         rvVocabulary = findViewById(R.id.rvVocabulary);
         edtSearchVocab = findViewById(R.id.edtSearchVocab);
+        SearchClearButton.attach(findViewById(R.id.topicDetailScreen), edtSearchVocab);
         ImageView btnBack = findViewById(R.id.btnBack);
         Button btnStartReview = findViewById(R.id.btnStartReview);
         ExtendedFloatingActionButton fabAddVocab = findViewById(R.id.fabAddVocab);

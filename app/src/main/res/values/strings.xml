@@ -1,7 +1,15 @@
 <resources>
     <string name="app_name">Ovocat English</string>
     <string name="clear_search">Xóa nội dung tìm kiếm</string>
-    <string name="topic_activity_unavailable">Màn Chủ đề chưa được tích hợp.</string>
+    <string name="close_review">Đóng ôn tập</string>
+    <string name="vocabulary_search_suggestion">%1$s %2$s – %3$s</string>
+    <string name="featured_topic_word_count">%1$d từ</string>
+    <string name="quick_review_title">Ôn tập nhanh</string>
+    <string name="quick_review_word_count">Bạn có %1$d từ cần ôn lại.</string>
+    <string name="quick_review_complete">Bạn đã hoàn thành lượt ôn tập nhanh!</string>
+    <string name="review_no_words">Không có từ để ôn tập.</string>
+    <string name="recent_words_empty">Chưa có từ vựng.</string>
+    <string name="recent_word_details">%1$s – %2$s</string>
     <string name="daily_goal_title">Mục tiêu hôm nay</string>
     <string name="daily_goal_question">Bạn muốn học bao nhiêu từ mỗi ngày?</string>
     <string name="daily_goal_hint">⏰ Gợi ý: 10–30 từ mỗi ngày để đạt hiệu quả tốt nhất!</string>
