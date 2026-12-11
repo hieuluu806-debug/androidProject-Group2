@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/vocat_bg">
+ <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tiến độ học tập" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/vocat_dark" android:paddingBottom="14dp"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🏆  TỔNG QUAN HỌC TẬP" android:textStyle="bold" android:textColor="@color/vocat_dark" android:textSize="16sp" android:padding="12dp" android:background="@color/vocat_mint"/>
+   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="4" android:paddingTop="10dp" android:paddingBottom="16dp">
+    <include layout="@layout/item_stat" android:id="@+id/stat_saved"/><include layout="@layout/item_stat" android:id="@+id/stat_learned"/><include layout="@layout/item_stat" android:id="@+id/stat_review"/><include layout="@layout/item_stat" android:id="@+id/stat_rate"/>
+   </LinearLayout>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mục tiêu hôm nay" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/vocat_dark" android:padding="12dp" android:background="@color/vocat_mint"/>
+   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@android:color/white">
+    <TextView android:id="@+id/txt_goal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đã học 0 / 20 từ" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/vocat_text"/>
+    <ProgressBar android:id="@+id/progress_goal" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="12dp" android:progressTint="@color/vocat_green" android:progressBackgroundTint="@color/vocat_mint"/>
+    <TextView android:id="@+id/txt_goal_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cố gắng hoàn thành mục tiêu nhé!" android:textColor="@color/vocat_muted" android:paddingTop="8dp"/>
+   </LinearLayout>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Biểu đồ học tập (7 ngày gần nhất)" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/vocat_dark" android:padding="12dp" android:layout_marginTop="14dp" android:background="@color/vocat_mint"/>
+   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:padding="10dp" android:background="@android:color/white">
+    <TextView android:id="@+id/chart_week" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Tuần" android:gravity="center" android:textColor="@color/vocat_green" android:textStyle="bold" android:padding="8dp"/>
+    <TextView android:id="@+id/chart_month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Tháng" android:gravity="center" android:textColor="@color/vocat_muted" android:padding="8dp"/>
+   </LinearLayout>
+   <com.example.myapplication.ProgressChartView android:id="@+id/chart_view" android:layout_width="match_parent" android:layout_height="190dp" android:background="@android:color/white" android:padding="8dp"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tiến độ theo chủ đề" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/vocat_dark" android:padding="12dp" android:layout_marginTop="14dp" android:background="@color/vocat_mint"/>
+   <LinearLayout android:id="@+id/topic_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@android:color/white"/>
+  </LinearLayout>
+ </ScrollView>
+ <include layout="@layout/bottom_navigation"/>
+</LinearLayout>
